@@ -1,86 +1,266 @@
 import { motion } from 'motion/react';
-import { Radar, RadarChart, PolarGrid, PolarAngleAxis, ResponsiveContainer } from 'recharts';
+import { cn } from '@/src/lib/utils';
+import { 
+  Zap, 
+  Shield, 
+  Sword, 
+  Heart, 
+  Trophy, 
+  Target, 
+  Flame, 
+  Dumbbell,
+  Ghost,
+  SmilePlus
+} from 'lucide-react';
 
-const skillData = [
-  { subject: 'Frontend', A: 95, fullMark: 100 },
-  { subject: 'Backend', A: 70, fullMark: 100 },
-  { subject: 'Gymrat', A: 85, fullMark: 100 },
-  { subject: 'Memes', A: 99, fullMark: 100 },
-  { subject: 'Bekasi', A: 100, fullMark: 100 },
-  { subject: 'Discipline', A: 90, fullMark: 100 },
-];
+interface MeterBarProps {
+  label: string;
+  value: number; // 1 to 10
+  max?: number;
+  color: string;
+  icon: any;
+  level: string;
+}
 
-const technicalSkills = [
-  { category: 'Frontend', items: ['React.js', 'Next.js', 'React Native', 'Vue.js', 'TypeScript', 'Tailwind CSS', 'Redux', 'Zustand', 'React Query'] },
-  { category: 'Backend & DB', items: ['Node.js', 'Express.js', 'GraphQL', 'MySQL', 'Oracle', 'SQL'] },
-  { category: 'DevOps & Tools', items: ['AWS', 'Jenkins', 'Nginx', 'Git', 'Google Analytics'] },
-];
+const MeterBar = ({ label, value, max = 10, color, icon: Icon, level }: MeterBarProps) => {
+  return (
+    <div className="mb-6 group">
+      <div className="flex justify-between items-end mb-2">
+        <div className="flex items-center gap-2">
+          <div className={cn("p-1.5 comic-border shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]", color)}>
+            <Icon size={16} className="text-white" />
+          </div>
+          <span className="font-comic text-lg uppercase tracking-tight">{label}</span>
+        </div>
+        <span className="font-mono text-xs font-bold opacity-60">LVL {level}</span>
+      </div>
+      <div className="flex gap-1 h-4">
+        {[...Array(max)].map((_, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0.1, scaleX: 0 }}
+            whileInView={{ opacity: i < value ? 1 : 0.1, scaleX: 1 }}
+            transition={{ delay: i * 0.05 }}
+            className={cn(
+              "flex-1 border border-black/20",
+              i < value ? color : "bg-white/5"
+            )}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-20 px-6 bg-comic-black text-white relative">
-      {/* Decorative halftone pattern */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(var(--color-comic-paper) 1px, transparent 1px)', backgroundSize: '12px 12px' }}></div>
+    <section id="skills" className="py-12 md:py-24 px-4 md:px-6 bg-[#0E0E0E] text-white relative overflow-hidden">
+      {/* Halftone texture background */}
+      <div className="absolute inset-0 opacity-5 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
       
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-12 mb-20">
-          <div className="flex-1">
+        {/* Header with Game-style Rank info */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-6">
+          <div>
             <motion.h2 
-              initial={{ x: -50, opacity: 0 }}
+              initial={{ x: -20, opacity: 0 }}
               whileInView={{ x: 0, opacity: 1 }}
-              className="font-comic text-6xl md:text-8xl text-comic-yellow mb-4"
+              className="font-comic text-5xl md:text-8xl text-comic-yellow leading-none mb-2"
             >
               BASE STATS
             </motion.h2>
-            <p className="font-mono text-xl text-comic-paper/70 max-w-lg mb-8">
-              My ability distribution. Heavily specialized in Frontend development and surviving the Bekasi heat.
-            </p>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {technicalSkills.map((group, idx) => (
-                <motion.div 
-                  key={group.category}
-                  initial={{ y: 20, opacity: 0 }}
-                  whileInView={{ y: 0, opacity: 1 }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="bg-white/5 border-2 border-white/20 p-6 rounded-none backdrop-blur-md"
-                >
-                  <h4 className="font-comic text-2xl text-comic-magenta mb-4 uppercase">{group.category}</h4>
-                  <ul className="space-y-2">
-                    {group.items.map(skill => (
-                      <li key={skill} className="font-mono text-xs text-white/60 flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 bg-comic-cyan rounded-full" />
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              ))}
+            <div className="flex items-center gap-4">
+              <div className="bg-comic-magenta px-3 py-1 comic-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] -rotate-1">
+                <span className="font-mono text-xs font-bold uppercase">Rank: S-CLASS</span>
+              </div>
+              <div className="font-mono text-xs opacity-50 uppercase tracking-widest italic">
+                XP: 420.069 / 1.000.000
+              </div>
             </div>
           </div>
           
-          {/* Stats Radar */}
-          <div className="w-full md:w-[500px] aspect-square bg-white comic-border p-4">
-            <ResponsiveContainer width="100%" height="100%">
-              <RadarChart cx="50%" cy="50%" outerRadius="80%" data={skillData}>
-                <PolarGrid stroke="#1A1A1A" strokeDasharray="3 3" />
-                <PolarAngleAxis 
-                  dataKey="subject" 
-                  tick={{ fill: '#1A1A1A', fontSize: 12, fontWeight: 'bold', fontFamily: 'Space Grotesk' }}
-                />
-                <Radar
-                  name="Stats"
-                  dataKey="A"
-                  stroke="#FF006E"
-                  fill="#FF006E"
-                  fillOpacity={0.6}
-                />
-              </RadarChart>
-            </ResponsiveContainer>
-            <div className="text-center mt-4 pt-4 border-t-2 border-comic-black">
-              <span className="font-comic text-3xl text-comic-black">TOTAL PWR: 99.9</span>
+          <div className="flex gap-4">
+             <div className="bg-white/5 border border-white/10 p-4 comic-border flex items-center gap-4">
+                <Trophy className="text-comic-yellow" size={32} />
+                <div className="text-left">
+                  <p className="font-mono text-[10px] opacity-50 uppercase leading-none mb-1">Global Reputation</p>
+                  <p className="font-comic text-2xl leading-none">9,999</p>
+                </div>
+             </div>
+          </div>
+        </div>
+
+        {/* Main 3-Column Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          {/* Left Column - Combat Stats */}
+          <div className="lg:col-span-3 order-2 lg:order-1">
+            <h3 className="font-comic text-2xl text-comic-cyan mb-6 flex items-center gap-2">
+              <Sword className="size-5" /> DEV SKILLS
+            </h3>
+            <MeterBar 
+              label="Frontend" 
+              value={9} 
+              color="bg-comic-cyan" 
+              icon={Zap} 
+              level="99" 
+            />
+            <MeterBar 
+              label="Backend" 
+              value={7} 
+              color="bg-comic-magenta" 
+              icon={Flame} 
+              level="75" 
+            />
+            <MeterBar 
+              label="Mobile App" 
+              value={8} 
+              color="bg-comic-yellow" 
+              icon={Target} 
+              level="82" 
+            />
+            <MeterBar 
+              label="Architecture" 
+              value={6} 
+              color="bg-white" 
+              icon={Shield} 
+              level="64" 
+            />
+          </div>
+
+          {/* Center Column - Character Slot */}
+          <div className="lg:col-span-6 order-1 lg:order-2">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              className="relative aspect-[4/5] md:aspect-square flex items-center justify-center"
+            >
+              {/* Outer comic frame background */}
+              <div className="absolute inset-0 bg-white/5 rounded-full blur-3xl opacity-20"></div>
+              
+              {/* This is where the user will put their transparent character PNG */}
+              <div className="relative w-full h-full flex items-center justify-center group">
+                 {/* Decorative background circle */}
+                 <div className="absolute w-[80%] h-[80%] border-4 border-dashed border-white/10 rounded-full animate-[spin_20s_linear_infinite]"></div>
+                 
+                 {/* Character Placeholder / Frame */}
+                 <div className="relative z-10 w-full h-full flex items-center justify-center comic-panel bg-transparent border-0 shadow-none overflow-visible">
+                    {/* Character image should go here: <img src="..." className="h-full object-contain drop-shadow-[0_0_30px_rgba(255,210,30,0.3)]" /> */}
+                    
+                    {/* Placeholder visual */}
+                    <div className="flex flex-col items-center">
+                      <motion.div 
+                        animate={{ y: [0, -10, 0] }}
+                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                        className="w-48 h-48 md:w-64 md:h-64 border-8 border-comic-yellow rounded-full flex items-center justify-center bg-comic-paper/5 backdrop-blur-sm relative"
+                      >
+                         <span className="font-comic text-[120px] md:text-[180px] text-white/10 select-none">シ</span>
+                         <div className="absolute -bottom-4 bg-comic-black border-2 border-comic-yellow px-4 py-1">
+                            <span className="font-comic text-comic-yellow text-sm italic">PLACE CHARACTER HERE</span>
+                         </div>
+                      </motion.div>
+                    </div>
+                 </div>
+              </div>
+              
+              {/* Floating Status Badges */}
+              <motion.div 
+                animate={{ x: [0, 5, 0], y: [0, -5, 0] }}
+                transition={{ duration: 3, repeat: Infinity }}
+                className="absolute top-10 left-0 bg-white text-comic-black p-2 comic-border rotate-[-10deg]"
+              >
+                <p className="font-mono text-[10px] font-bold">BUFF: [GYMRAT]</p>
+              </motion.div>
+              <motion.div 
+                animate={{ x: [0, -5, 0], y: [0, 5, 0] }}
+                transition={{ duration: 2.5, repeat: Infinity }}
+                className="absolute bottom-10 right-0 bg-comic-magenta text-white p-2 comic-border rotate-[12deg]"
+              >
+                <p className="font-mono text-[10px] font-bold">AURA: [TIRED_BUT_GAS]</p>
+              </motion.div>
+            </motion.div>
+          </div>
+
+          {/* Right Column - Secondary/Vibe Stats */}
+          <div className="lg:col-span-3 order-3">
+             <h3 className="font-comic text-2xl text-comic-magenta mb-6 flex items-center gap-2">
+              <Ghost className="size-5" /> VIBE STATS
+            </h3>
+            <MeterBar 
+              label="Meme Energy" 
+              value={10} 
+              color="bg-comic-yellow" 
+              icon={SmilePlus} 
+              level="99" 
+            />
+            <MeterBar 
+              label="Stamina" 
+              value={8} 
+              color="bg-comic-magenta" 
+              icon={Dumbbell} 
+              level="85" 
+            />
+            <MeterBar 
+              label="Bekasi Res." 
+              value={10} 
+              color="bg-comic-cyan" 
+              icon={Flame} 
+              level="MAX" 
+            />
+            <MeterBar 
+              label="Socializing" 
+              value={4} 
+              color="bg-white" 
+              icon={Heart} 
+              level="22" 
+            />
+            
+            <div className="mt-8 p-4 bg-white/5 border border-white/20">
+               <p className="font-mono text-[10px] text-white/40 uppercase mb-3 text-center tracking-widest underline underline-offset-4 decoration-comic-magenta">Recent Buffs</p>
+               <div className="flex flex-col gap-2">
+                  <div className="bg-white/10 px-2 py-1 flex justify-between">
+                     <span className="font-mono text-[10px]">Indomie Power</span>
+                     <span className="font-mono text-[10px] text-comic-cyan">+20 Focus</span>
+                  </div>
+                  <div className="bg-white/10 px-2 py-1 flex justify-between">
+                     <span className="font-mono text-[10px]">Gym Session</span>
+                     <span className="font-mono text-[10px] text-comic-magenta">+15 Str</span>
+                  </div>
+               </div>
             </div>
           </div>
+        </div>
+        
+        {/* Bottom Charts/Mini Info */}
+        <div className="mt-16 pt-12 border-t border-white/10 grid grid-cols-1 md:grid-cols-2 gap-8">
+           <div className="bg-white/5 p-6 comic-border">
+              <div className="flex justify-between items-center mb-6">
+                <h4 className="font-comic text-xl text-comic-cyan uppercase">Annual Focus Output</h4>
+                <p className="font-mono text-3xl font-bold">88.5%</p>
+              </div>
+              <div className="h-12 flex items-end gap-1">
+                 {[...Array(20)].map((_, i) => (
+                   <motion.div 
+                    key={i}
+                    initial={{ height: 0 }}
+                    whileInView={{ height: `${20 + Math.random() * 80}%` }}
+                    className="flex-1 bg-comic-cyan/30 border-t-2 border-comic-cyan" 
+                   />
+                 ))}
+              </div>
+           </div>
+           
+           <div className="bg-white/5 p-6 comic-border">
+              <div className="flex justify-between items-center mb-6">
+                <h4 className="font-comic text-xl text-comic-magenta uppercase">Meme Consumption</h4>
+                <p className="font-mono text-3xl font-bold text-comic-magenta">OVER 9000!</p>
+              </div>
+              <div className="flex gap-2 flex-wrap">
+                 {['Shitpost', 'Doomscroll', 'Reels', 'X', 'Discord'].map(tag => (
+                   <span key={tag} className="px-2 py-1 bg-white/10 border border-white/20 font-mono text-[10px]">#{tag}</span>
+                 ))}
+              </div>
+           </div>
         </div>
       </div>
     </section>

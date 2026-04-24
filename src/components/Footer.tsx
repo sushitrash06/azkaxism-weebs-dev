@@ -3,36 +3,36 @@ import { Mail, Linkedin, Instagram, MapPin, Heart } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-comic-black text-white pt-20 pb-10 px-6 relative overflow-hidden">
+    <footer className="bg-comic-black text-white pt-12 md:pt-20 pb-8 md:pb-10 px-4 md:px-6 relative overflow-hidden">
       {/* Decorative oversized text background */}
-      <div className="absolute -bottom-10 -right-10 font-comic text-[20rem] opacity-5 select-none pointer-events-none rotate-12">
+      <div className="absolute -bottom-10 -right-10 font-comic text-[10rem] md:text-[20rem] opacity-5 select-none pointer-events-none rotate-12">
         BEKASI
       </div>
       
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 mb-12 md:mb-20">
           {/* Character Profile Section */}
           <motion.div 
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            className="comic-panel bg-white text-comic-black"
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            className="comic-panel bg-white text-comic-black p-6 md:p-8"
           >
-            <h3 className="font-comic text-4xl mb-8 bg-comic-yellow inline-block px-4 -rotate-1 shadow-[4px_4px_0_0_#1A1A1A]">
+            <h3 className="font-comic text-2xl md:text-4xl mb-6 md:mb-8 bg-comic-yellow inline-block px-3 md:px-4 -rotate-1 shadow-[4px_4px_0_0_#1A1A1A]">
               CHARACTER PROFILE
             </h3>
             
-            <div className="space-y-6">
+            <div className="space-y-6 md:space-y-8">
               <div>
-                <p className="font-mono text-xs font-bold text-comic-black/40 uppercase mb-2">Life Motto</p>
-                <p className="font-marker text-3xl text-comic-magenta">
+                <p className="font-mono text-[10px] md:text-xs font-bold text-comic-black/40 uppercase mb-2">Life Motto</p>
+                <p className="font-marker text-2xl md:text-3xl text-comic-magenta">
                   "Kerja cerdas, badan sehat, dompet aman, hati tenang."
                 </p>
               </div>
               
-              <div className="grid grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 text-left">
                 <div>
-                  <p className="font-mono text-xs font-bold text-comic-black/40 uppercase mb-2">Likes</p>
-                  <ul className="font-comic text-xl space-y-1">
+                  <p className="font-mono text-[10px] md:text-xs font-bold text-comic-black/40 uppercase mb-2">Likes</p>
+                  <ul className="font-comic text-lg md:text-xl space-y-1">
                     <li>✨ CLEAN CODE</li>
                     <li>🏋️ PUSH DAY</li>
                     <li>🔥 SPICY MEMES</li>
@@ -40,8 +40,8 @@ export default function Footer() {
                   </ul>
                 </div>
                 <div>
-                  <p className="font-mono text-xs font-bold text-comic-black/40 uppercase mb-2">Dislikes</p>
-                  <ul className="font-comic text-xl space-y-1">
+                  <p className="font-mono text-[10px] md:text-xs font-bold text-comic-black/40 uppercase mb-2">Dislikes</p>
+                  <ul className="font-comic text-lg md:text-xl space-y-1">
                     <li>🚫 SPAGHETTI CODE</li>
                     <li>🚫 SKIP LEG DAY</li>
                     <li>🚫 SLOW INTERNET</li>
@@ -53,43 +53,43 @@ export default function Footer() {
           </motion.div>
           
           {/* Contact Section */}
-          <div className="flex flex-col justify-center">
-            <h3 className="font-comic text-7xl md:text-9xl text-comic-magenta mb-8 tracking-tighter">
-              LET'S <br/> COLLAB!
+          <div className="flex flex-col justify-center text-center lg:text-left">
+            <h3 className="font-comic text-6xl md:text-8xl lg:text-9xl text-comic-magenta mb-6 md:mb-8 tracking-tighter leading-none">
+              LET'S <br className="hidden lg:block"/> COLLAB!
             </h3>
             
-            <div className="space-y-6">
-              <a href="mailto:azkaandyaaa@gmail.com" className="flex items-center gap-4 group">
-                <div className="p-4 bg-comic-cyan comic-border group-hover:bg-white transition-colors">
-                  <Mail className="w-6 h-6 text-comic-black" />
+            <div className="space-y-4 md:space-y-6">
+              <a href="mailto:azkaandyaaa@gmail.com" className="flex flex-col sm:flex-row items-center gap-3 md:gap-4 group">
+                <div className="p-3 md:p-4 bg-comic-cyan comic-border group-hover:bg-white transition-colors">
+                  <Mail className="w-5 h-5 md:w-6 md:h-6 text-comic-black" />
                 </div>
-                <span className="font-mono text-xl font-bold border-b-2 border-transparent group-hover:border-comic-cyan pb-1 transition-all">
+                <span className="font-mono text-base md:text-xl font-bold border-b-2 border-transparent group-hover:border-comic-cyan pb-1 transition-all break-all sm:break-normal">
                   azkaandyaaa@gmail.com
                 </span>
               </a>
               
-              <a href="https://linkedIn.com/azkaxism" target="_blank" rel="noreferrer" className="flex items-center gap-4 group">
-                <div className="p-4 bg-comic-yellow comic-border group-hover:bg-white transition-colors">
-                  <Linkedin className="w-6 h-6 text-comic-black" />
+              <a href="https://linkedIn.com/azkaxism" target="_blank" rel="noreferrer" className="flex flex-col sm:flex-row items-center gap-3 md:gap-4 group">
+                <div className="p-3 md:p-4 bg-comic-yellow comic-border group-hover:bg-white transition-colors">
+                  <Linkedin className="w-5 h-5 md:w-6 md:h-6 text-comic-black" />
                 </div>
-                <span className="font-mono text-xl font-bold border-b-2 border-transparent group-hover:border-comic-yellow pb-1 transition-all">
+                <span className="font-mono text-base md:text-xl font-bold border-b-2 border-transparent group-hover:border-comic-yellow pb-1 transition-all">
                   linkedIn.com/azkaxism
                 </span>
               </a>
               
-              <div className="flex items-center gap-4 pt-10">
-                <MapPin className="text-comic-magenta" />
-                <span className="font-mono text-sm opacity-60">Bekasi, Jawa Barat, Indonesia 🇮🇩</span>
+              <div className="flex items-center justify-center lg:justify-start gap-4 pt-6 md:pt-10">
+                <MapPin className="w-4 h-4 md:w-5 md:h-5 text-comic-magenta" />
+                <span className="font-mono text-[10px] md:text-sm opacity-60">Bekasi, Jawa Barat, Indonesia 🇮🇩</span>
               </div>
             </div>
           </div>
         </div>
         
-        <div className="pt-10 border-t-2 border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="font-mono text-xs opacity-40 uppercase tracking-widest">
+        <div className="pt-8 md:pt-10 border-t-2 border-white/10 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="font-mono text-[10px] opacity-40 uppercase tracking-widest text-center md:text-left">
             © 2026 BEKASYUUUN PORTOFOLIO • ALL RIGHTS RESERVED
           </p>
-          <p className="flex items-center gap-2 font-mono text-xs opacity-40 uppercase ">
+          <p className="flex items-center gap-2 font-mono text-[10px] opacity-40 uppercase ">
             MADE WITH <Heart className="w-3 h-3 text-comic-magenta fill-comic-magenta" /> & INDOMIE
           </p>
         </div>

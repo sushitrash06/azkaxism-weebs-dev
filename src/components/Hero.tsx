@@ -4,65 +4,63 @@ import { Terminal, Zap, Dumbbell, Coffee } from 'lucide-react';
 
 export default function Hero() {
   return (
-    <section id="about" className="py-20 px-6 overflow-hidden">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <section id="about" className="py-10 md:py-20 px-4 md:px-6 overflow-hidden">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         {/* Left Column - Intro */}
-        <div className="lg:col-span-7 flex flex-col justify-center">
+        <div className="lg:col-span-7 flex flex-col justify-center order-2 lg:order-1">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="inline-block bg-comic-magenta px-4 py-1 comic-border -rotate-2 mb-6"
+            className="inline-block bg-comic-magenta px-4 py-1 comic-border -rotate-2 mb-6 self-start"
           >
-            <span className="font-comic text-white text-xl tracking-widest uppercase">Lv. 99 Frontend Dev</span>
+            <span className="font-comic text-white text-lg md:text-xl tracking-widest uppercase">Lv. 99 Frontend Dev</span>
           </motion.div>
           
           <motion.h1 
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            className="font-comic text-7xl md:text-9xl leading-[0.8] mb-8"
+            className="font-comic text-5xl sm:text-7xl md:text-9xl leading-[0.8] mb-8"
           >
             AZKA <span className="text-comic-cyan">ANDYA</span> <span className="block text-comic-black">SAFIRA</span>
           </motion.h1>
           
-          <div className="relative mb-12">
+          <div className="relative mb-8 md:mb-12">
             <motion.div 
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              className="speech-bubble mb-8 max-w-lg"
+              className="speech-bubble mb-6 md:mb-8 w-full max-w-lg"
             >
-              <p className="font-marker text-2xl leading-tight">
+              <p className="font-marker text-xl md:text-2xl leading-tight">
                 "Kerja cerdas, badan sehat, dompet aman, hati tenang." ❤️
               </p>
             </motion.div>
             
-            <p className="font-mono text-xl max-w-xl leading-relaxed border-l-4 border-comic-black pl-6">
+            <p className="font-mono text-lg md:text-xl max-w-xl leading-relaxed border-l-4 border-comic-black pl-6">
               A <span className="font-bold underline decoration-comic-yellow decoration-4">Frontend Engineer</span>, problem solver, gymrat, and realistic planner from <span className="font-bold italic">Bekasi</span>. 
               Bringing 4+ years of sleek interfaces and "Deploy & Pray" energy to the table.
             </p>
           </div>
           
-          <div className="flex flex-wrap gap-4">
-            <div className="bg-white p-3 comic-border flex items-center gap-3">
-              <Terminal className="text-comic-cyan" />
-              <span className="font-mono text-xs font-bold uppercase tracking-tight">Code Specialist</span>
-            </div>
-            <div className="bg-white p-3 comic-border flex items-center gap-3">
-              <Dumbbell className="text-comic-magenta" />
-              <span className="font-mono text-xs font-bold uppercase tracking-tight">Gym Addict</span>
-            </div>
-            <div className="bg-white p-3 comic-border flex items-center gap-3">
-              <Coffee className="text-comic-yellow" />
-              <span className="font-mono text-xs font-bold uppercase tracking-tight">Caffeine Powered</span>
-            </div>
+          <div className="flex flex-wrap gap-3 md:gap-4">
+            {[
+              { icon: Terminal, color: 'text-comic-cyan', label: 'Code Specialist' },
+              { icon: Dumbbell, color: 'text-comic-magenta', label: 'Gym Addict' },
+              { icon: Coffee, color: 'text-comic-yellow', label: 'Caffeine Powered' }
+            ].map((item, i) => (
+              <div key={i} className="bg-white p-2 md:p-3 comic-border flex items-center gap-2 md:gap-3 flex-1 min-w-[140px] justify-center sm:justify-start">
+                <item.icon className={cn("w-5 h-5", item.color)} />
+                <span className="font-mono text-[10px] md:text-xs font-bold uppercase tracking-tight">{item.label}</span>
+              </div>
+            ))}
           </div>
         </div>
         
         {/* Right Column - Character Style Panel */}
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-5 relative order-1 lg:order-2">
           <motion.div 
-            initial={{ opacity: 0, rotate: 5, x: 50 }}
-            whileInView={{ opacity: 1, rotate: 2, x: 0 }}
-            className="comic-panel bg-comic-yellow h-full min-h-[500px] flex flex-col items-center justify-center p-8"
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            className="comic-panel bg-comic-yellow h-full min-h-[350px] md:min-h-[500px] flex flex-col items-center justify-center p-6 md:p-8"
           >
             <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(var(--color-comic-black) 1px, transparent 1px)', backgroundSize: '16px 16px' }}></div>
             
@@ -73,13 +71,13 @@ export default function Hero() {
                  <motion.div 
                    animate={{ y: [0, -10, 0] }}
                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                   className="w-48 h-48 bg-white border-4 border-comic-black rounded-full flex items-center justify-center shadow-[10px_10px_0px_0px_rgba(0,0,0,1)]"
+                   className="w-32 h-32 md:w-48 md:h-48 bg-white border-4 border-comic-black rounded-full flex items-center justify-center shadow-[10px_10px_0px_0px_rgba(0,0,0,1)]"
                  >
-                   <span className="font-comic text-9xl">シ</span>
+                   <span className="font-comic text-7xl md:text-9xl">シ</span>
                  </motion.div>
-                 <div className="mt-8 text-center">
-                   <p className="font-comic text-3xl mb-1 italic">"BEKASYUUUN"</p>
-                   <p className="font-mono text-xs font-bold uppercase">Mantra: Gas Terus!</p>
+                 <div className="mt-6 md:mt-8 text-center">
+                   <p className="font-comic text-2xl md:text-3xl mb-1 italic">"BEKASYUUUN"</p>
+                   <p className="font-mono text-[10px] md:text-xs font-bold uppercase">Mantra: Gas Terus!</p>
                  </div>
                </div>
                

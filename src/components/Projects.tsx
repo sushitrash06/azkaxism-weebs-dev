@@ -30,22 +30,22 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-20 px-6 bg-comic-paper">
+    <section id="projects" className="py-12 md:py-20 px-4 md:px-6 bg-comic-paper">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-16">
+        <div className="mb-10 md:mb-16">
           <motion.div
             initial={{ rotate: -2 }}
             whileInView={{ rotate: 1 }}
-            className="inline-block bg-comic-black text-white px-8 py-3 mb-4"
+            className="inline-block bg-comic-black text-white px-4 md:px-8 py-2 md:py-3 mb-4"
           >
-            <h2 className="font-comic text-5xl md:text-7xl uppercase tracking-tighter">PROJECT COLLECTIONS</h2>
+            <h2 className="font-comic text-3xl sm:text-5xl md:text-7xl uppercase tracking-tighter">PROJECT COLLECTIONS</h2>
           </motion.div>
-          <p className="font-marker text-3xl text-comic-magenta -rotate-2 ml-4">
+          <p className="font-marker text-xl md:text-3xl text-comic-magenta -rotate-2 ml-2 md:ml-4">
              "My artifacts, my hard work!" 💎
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {projects.map((project, idx) => (
             <motion.div
               key={project.title}
@@ -55,33 +55,33 @@ export default function Projects() {
               className="group comic-panel hover:-translate-y-2 transition-transform duration-300 flex flex-col h-full"
             >
               <div className="aspect-video bg-comic-black mb-4 flex items-center justify-center relative overflow-hidden">
-                <Code2 className="w-12 h-12 text-comic-paper opacity-50" />
-                <div className="absolute top-2 left-2 bg-comic-magenta px-2 py-0.5 font-comic text-xs text-white">
+                <Code2 className="w-10 h-10 md:w-12 md:h-12 text-comic-paper opacity-50" />
+                <div className="absolute top-2 left-2 bg-comic-magenta px-2 py-0.5 font-comic text-[10px] md:text-xs text-white">
                   {project.year}
                 </div>
               </div>
               
-              <h3 className="font-comic text-3xl mb-3 group-hover:text-comic-cyan transition-colors uppercase">
+              <h3 className="font-comic text-2xl md:text-3xl mb-3 group-hover:text-comic-cyan transition-colors uppercase">
                 {project.title}
               </h3>
               
               <div className="flex flex-wrap gap-2 mb-4">
                 {project.stack.map(tech => (
-                  <span key={tech} className="text-[10px] font-mono font-bold uppercase py-0.5 px-2 bg-comic-yellow/20 border border-comic-yellow text-comic-black">
+                  <span key={tech} className="text-[9px] md:text-[10px] font-mono font-bold uppercase py-0.5 px-2 bg-comic-yellow/20 border border-comic-yellow text-comic-black">
                     {tech}
                   </span>
                 ))}
               </div>
               
-              <p className="font-mono text-sm leading-snug mb-8 flex-grow opacity-70">
+              <p className="font-mono text-xs md:text-sm leading-snug mb-6 md:mb-8 flex-grow opacity-70">
                 {project.desc}
               </p>
               
               <div className="flex gap-4 mt-auto">
-                <button className="flex-1 bg-comic-black text-white py-2 font-mono text-xs font-bold uppercase flex items-center justify-center gap-2 hover:bg-comic-cyan transition-colors">
+                <button className="flex-1 bg-comic-black text-white py-2 font-mono text-[10px] md:text-xs font-bold uppercase flex items-center justify-center gap-2 hover:bg-comic-cyan transition-colors shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all">
                   <ExternalLink className="w-4 h-4" /> Live
                 </button>
-                <button className="bg-white border-4 border-comic-black px-3 py-2 hover:bg-comic-magenta hover:text-white transition-colors">
+                <button className="bg-white border-4 border-comic-black px-3 py-2 hover:bg-comic-magenta hover:text-white transition-colors shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all">
                   <Github className="w-5 h-5" />
                 </button>
               </div>
